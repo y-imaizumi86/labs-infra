@@ -1,0 +1,412 @@
+---
+// src/components/sections/Service.astro
+
+import img01 from '@/assets/images/service01.png';
+import img02 from '@/assets/images/service02.png';
+import img03 from '@/assets/images/service03.png';
+import img04 from '@/assets/images/service04.png';
+import img05 from '@/assets/images/service05.png';
+
+const services = [
+  {
+    href: '/',
+    img: img01.src,
+    jp: '環境防災エンジニアリング',
+    en: 'Environmental Disaster Prevention',
+  },
+  {
+    href: '/',
+    img: img02.src,
+    jp: '次世代交通インフラ整備',
+    en: 'Next-Gen Transport Infrastructure',
+  },
+  {
+    href: '/',
+    img: img03.src,
+    jp: 'インフラ長寿命化技術',
+    en: 'Infrastructure Longevity Tech',
+  },
+  {
+    href: '/',
+    img: img04.src,
+    jp: '都市空間デザイン・再生',
+    en: 'Urban Space Design & Regeneration',
+  },
+  {
+    href: '/',
+    img: img05.src,
+    jp: '先端建設マテリアル開発',
+    en: 'Advanced Construction Materials',
+  },
+];
+---
+
+<section class="service js-service">
+  <div class="service__title-container">
+    <hgroup class="service__title">
+      <h2 class="service__title-en js-split-text">Service</h2>
+      <span class="service__title-jp js-split-text">事業内容</span>
+    </hgroup>
+  </div>
+
+  <div class="service__slider-container">
+    <div class="service__slider swiper js-slider">
+      <div class="swiper-wrapper">
+        {
+          services.map((item) => (
+            <a href={item.href} class="service__slider-item swiper-slide">
+              <div class="service__slider-image">
+                <img src={item.img} alt={item.jp} width="525" height="312" loading="lazy" />
+              </div>
+              <div class="service__slider-text">
+                <span class="service__slider-text-jp">{item.jp}</span>
+                <span class="service__slider-text-en">{item.en}</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="service__scrollbar-container">
+    <div class="service__scrollbar swiper-scrollbar"></div>
+  </div>
+
+  <div class="service__button">
+    <a href="/" class="service__button-link">Service</a>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '@/styles/config' as *;
+
+  .service {
+    padding-block-start: 40px;
+    padding-block-end: 64px;
+    background-color: #000;
+
+    @include mq('md') {
+      padding-block-start: 67px;
+      padding-block-end: 137px;
+    }
+
+    &__title-container {
+      padding-inline: 32px;
+
+      @include mq('md') {
+        max-width: 1440px;
+        padding-inline: 64px;
+        margin-inline: auto;
+      }
+    }
+
+    &__title {
+      display: grid;
+      row-gap: 8px;
+      color: #fff;
+    }
+
+    &__title-en {
+      font-family: $font-en;
+      font-size: rem(23);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.07em;
+
+      @include mq('md') {
+        font-size: rem(32);
+      }
+    }
+
+    &__title-jp {
+      font-size: rem(11);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.73em;
+
+      @include mq('md') {
+        font-size: rem(16);
+      }
+    }
+
+    &__slider-container {
+      margin-block-start: 56px;
+
+      @include mq('md') {
+        margin-block-start: 83px;
+      }
+    }
+
+    &__slider {
+      padding-inline-start: 32px;
+
+      @include mq('md') {
+        padding-inline-start: max(64px, calc((100vw - 1326px) / 2 + 64px));
+      }
+    }
+
+    &__slider-item {
+      width: 255px;
+      transition: opacity 0.3s ease-out;
+
+      @include hover {
+        opacity: 0.7;
+      }
+
+      @include mq('md') {
+        width: 525px;
+      }
+
+      &:last-child {
+        margin-inline-end: 32px;
+
+        @include mq('md') {
+          margin-inline-end: 64px;
+        }
+      }
+    }
+
+    &__slider-image {
+      height: 150px;
+
+      @include mq('md') {
+        height: 312px;
+      }
+
+      & > img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &__slider-text {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+      margin-block-start: 20px;
+      color: #fff;
+
+      @include mq('md') {
+        flex-direction: row;
+        column-gap: 24px;
+        align-items: center;
+        margin-block-start: 13px;
+      }
+    }
+
+    &__slider-text-jp {
+      font-size: rem(16);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.14em;
+    }
+
+    &__slider-text-en {
+      font-family: $font-en;
+      font-size: rem(11);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.11em;
+    }
+
+    &__scrollbar-container {
+      padding-inline-start: 32px;
+      padding-inline-end: 32px;
+      margin-block-start: 32px;
+      margin-inline-start: auto;
+      margin-inline-end: auto;
+
+      @include mq('md') {
+        padding-inline-start: unset;
+        padding-inline-end: 64px;
+        margin-block-start: 53px;
+        margin-inline-start: max(64px, calc((100vw - 1326px) / 2 + 64px));
+        margin-inline-end: calc(50% - 50vw);
+      }
+    }
+
+    &__scrollbar {
+      height: 1px;
+
+      :global(.swiper-scrollbar-drag) {
+        height: 100%;
+        background-color: #fff;
+      }
+    }
+
+    &__button {
+      padding-inline: 32px;
+      margin-block-start: 72px;
+      margin-inline: auto;
+
+      @include mq('md') {
+        max-width: 1328px;
+        padding-inline: 64px;
+        margin-block-start: 78px;
+      }
+    }
+
+    &__button-link {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      padding-block: 10px;
+      padding-inline: 10px;
+      font-family: $font-en;
+      font-size: rem(20);
+      font-weight: 300;
+      line-height: 1.5;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 0.08em;
+      background-color: #000;
+      border: solid 1px #fff;
+      transition:
+        background-color 0.3s ease-out,
+        color 0.3s ease-out;
+
+      @include hover {
+        color: $color-text;
+        background-color: #fff;
+        opacity: 1;
+
+        &::before {
+          background-color: $color-text;
+        }
+      }
+
+      &::before {
+        position: absolute;
+        top: 50%;
+        right: 27px;
+        display: inline-block;
+        width: 31px;
+        height: 7px;
+        content: '';
+        background-color: #fff;
+        mask-image: url('@/assets/icons/icon-button_arrow.svg');
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+        transform: translateY(-50%);
+        transition: background-color 0.3s ease-out;
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Swiper from 'swiper';
+  import { FreeMode, Mousewheel, Scrollbar } from 'swiper/modules';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const initSplitText = () => {
+    const section = document.querySelector<HTMLElement>('.js-service');
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>('.js-split-text');
+
+    targets.forEach((target) => {
+      const text = target.textContent;
+      if (!text) return;
+
+      const chars = text
+        .split('')
+        .map((char) => `<span class='js-char' style='display: inline-block'>${char}</span>`)
+        .join('');
+
+      target.innerHTML = chars;
+
+      const charElements = target.querySelectorAll<HTMLElement>('.js-char');
+
+      gsap.fromTo(
+        charElements,
+        {
+          autoAlpha: 0,
+          x: -20,
+        },
+        {
+          autoAlpha: 1,
+          x: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: target,
+            start: 'top 85%',
+          },
+        }
+      );
+    });
+  };
+
+  const initFadeInUp = () => {
+    const section = document.querySelector<HTMLElement>('.js-service');
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>('.js-slider');
+
+    targets.forEach((target) => {
+      gsap.fromTo(
+        target,
+        {
+          autoAlpha: 0,
+          y: 50,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: target,
+            start: 'top 85%',
+          },
+        }
+      );
+    });
+  };
+
+  const initServiceSlider = () => {
+    const section = document.querySelector<HTMLElement>('.js-service');
+    if (!section) return;
+
+    const swiperEl = section.querySelector<HTMLElement>('.js-slider');
+    if (!swiperEl) return;
+
+    new Swiper(swiperEl, {
+      modules: [Scrollbar, FreeMode, Mousewheel],
+      slidesPerView: 'auto',
+      spaceBetween: 24,
+      grabCursor: true,
+      speed: 1000,
+      freeMode: {
+        enabled: true,
+        sticky: false,
+        momentumRatio: 0.5,
+      },
+      mousewheel: {
+        forceToAxis: true,
+        sensitivity: 0.5,
+      },
+      scrollbar: {
+        el: '.swiper-scrollbar',
+        draggable: false,
+        hide: false,
+      },
+      breakpoints: {
+        768: {
+          spaceBetween: 64,
+        },
+      },
+    });
+  };
+
+  initSplitText();
+  initFadeInUp();
+  initServiceSlider();
+</script>

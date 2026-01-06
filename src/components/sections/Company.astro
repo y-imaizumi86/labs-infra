@@ -1,0 +1,331 @@
+---
+// src/components/sections/Company.astro
+
+import img01 from '@/assets/images/company01.png';
+import img02 from '@/assets/images/company02.png';
+import img03 from '@/assets/images/company03.png';
+import img04 from '@/assets/images/company04.png';
+import img05 from '@/assets/images/company05.png';
+import img06 from '@/assets/images/company06.png';
+
+const companies = [
+  {
+    href: '/',
+    img: img01.src,
+    jp: '会社概要',
+    en: 'Overview',
+  },
+  {
+    href: '/',
+    img: img02.src,
+    jp: 'ごあいさつ',
+    en: 'Message',
+  },
+  {
+    href: '/',
+    img: img03.src,
+    jp: 'フィロソフィー',
+    en: 'Philosophy',
+  },
+  {
+    href: '/',
+    img: img04.src,
+    jp: 'コーポレートシンボル',
+    en: 'Symbol',
+  },
+  {
+    href: '/',
+    img: img05.src,
+    jp: '歴史',
+    en: 'History',
+  },
+  {
+    href: '/',
+    img: img06.src,
+    jp: 'サスティナビリティ',
+    en: 'Sustainability',
+  },
+];
+---
+
+<section class="company js-company">
+  <div class="company__title-container">
+    <hgroup class="company__title">
+      <h2 class="company__title-en js-split-text">Company</h2>
+      <span class="company__title-jp js-split-text">会社情報</span>
+    </hgroup>
+  </div>
+
+  <div class="company__items">
+    <ul class="company__list">
+      {
+        companies.map((item) => (
+          <li class="company__item js-item">
+            <a href={item.href} class="company__link">
+              <div class="company__image">
+                <img src={item.img} alt={item.jp} width="560" height="260" loading="lazy" />
+              </div>
+              <div class="company__text">
+                <span class="company__text-jp">{item.jp}</span>
+                <span class="company__text-en">{item.en}</span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '@/styles/config' as *;
+
+  .company {
+    padding-block-start: 88px;
+    padding-block-end: 112px;
+
+    @include mq('md') {
+      padding-block-start: 80px;
+      padding-block-end: 200px;
+    }
+
+    &__title-container {
+      padding-inline: 32px;
+
+      @include mq('md') {
+        max-width: 1440px;
+        padding-inline: 64px;
+        margin-inline: auto;
+      }
+    }
+
+    &__title {
+      display: grid;
+      row-gap: 8px;
+    }
+
+    &__title-en {
+      font-family: $font-en;
+      font-size: rem(23);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0.07em;
+
+      @include mq('md') {
+        font-size: rem(32);
+      }
+    }
+
+    &__title-jp {
+      font-size: rem(11);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.73em;
+
+      @include mq('md') {
+        font-size: rem(16);
+      }
+    }
+
+    &__items {
+      padding-inline: 32px;
+      margin-block-start: 56px;
+      margin-inline: auto;
+
+      @include mq('md') {
+        max-width: 1328px;
+        padding-inline: 64px;
+        margin-block-start: 72px;
+      }
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      row-gap: 16px;
+
+      @include mq('md') {
+        grid-template-columns: repeat(3, 32%);
+        row-gap: min(vw(40, 1440), 40px);
+        justify-content: space-between;
+      }
+    }
+
+    &__item {
+      aspect-ratio: 312 / 144;
+
+      @include mq('md') {
+        aspect-ratio: 373 / 173;
+      }
+    }
+
+    &__link {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      @include hover {
+        opacity: 1;
+
+        .company__image {
+          & > img {
+            transform: scale(1.1);
+          }
+        }
+      }
+    }
+
+    &__image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      & > img {
+        width: 100%;
+        transition: transform 0.3s ease-out;
+      }
+    }
+
+    &__text {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      color: #fff;
+    }
+
+    &__text-jp {
+      position: absolute;
+      top: min(vw(16, 375), 16px);
+      right: min(vw(16, 375), 16px);
+      font-size: min(vw(11, 375), 11px);
+      line-height: 1;
+      letter-spacing: 0.7em;
+      writing-mode: vertical-rl;
+
+      @include mq('md') {
+        top: min(vw(16, 1440), 16px);
+        right: min(vw(15, 1440), 15px);
+        font-size: min(vw(10, 1440), 10px);
+        letter-spacing: 0.4em;
+      }
+    }
+
+    &__text-en {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      grid-template-columns: 1fr max-content;
+      column-gap: min(vw(12, 375), 12px);
+      align-items: center;
+      justify-content: center;
+      font-family: $font-en;
+      font-size: min(vw(18, 375), 18px);
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      transform: translate(-50%, -50%);
+
+      @include mq('md') {
+        column-gap: min(vw(12, 1440), 12px);
+        font-size: min(vw(18, 1440), 18px);
+      }
+
+      &::after {
+        display: inline-block;
+        width: min(vw(8, 375)), 8px;
+        aspect-ratio: 8 / 11;
+        content: '';
+        background-color: #fff;
+        mask-image: url('@/assets/icons/icon-link_arrow.svg');
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+
+        @include mq('md') {
+          width: min(vw(8, 1440), 8px);
+        }
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const initSplitText = () => {
+    const section = document.querySelector<HTMLElement>('.js-company');
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>('.js-split-text');
+
+    targets.forEach((target) => {
+      const text = target.textContent;
+      if (!text) return;
+
+      const chars = text
+        .split('')
+        .map((char) => `<span class='js-char' style='display: inline-block'>${char}</span>`)
+        .join('');
+
+      target.innerHTML = chars;
+
+      const charElements = target.querySelectorAll<HTMLElement>('.js-char');
+
+      gsap.fromTo(
+        charElements,
+        {
+          autoAlpha: 0,
+          x: -20,
+        },
+        {
+          autoAlpha: 1,
+          x: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: target,
+            start: 'top 85%',
+          },
+        }
+      );
+    });
+  };
+
+  const initFadeInUp = () => {
+    const section = document.querySelector<HTMLElement>('.js-company');
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>('.js-item');
+
+    targets.forEach((target) => {
+      gsap.fromTo(
+        target,
+        {
+          autoAlpha: 0,
+          y: 50,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: target,
+            start: 'top 85%',
+          },
+        }
+      );
+    });
+  };
+
+  initSplitText();
+  initFadeInUp();
+</script>

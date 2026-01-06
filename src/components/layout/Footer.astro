@@ -1,0 +1,120 @@
+---
+// src/components/layout/Footer.astro
+
+interface NavItem {
+  label: string;
+  href: string;
+  isTarget?: boolean;
+}
+
+const navItems: NavItem[] = [
+  { label: 'Top', href: '/' },
+  { label: 'News', href: '/' },
+  { label: 'Company', href: '/' },
+  { label: 'Service', href: '/' },
+  { label: 'Recruit', href: '/', isTarget: true },
+  { label: 'Contact', href: '/' },
+];
+---
+
+<header class="footer">
+  <div class="footer__top">
+    <a href="/" class="footer__logo">Labs</a>
+    <nav class="footer__nav">
+      <ul class="footer__nav-list">
+        {
+          navItems.map((item) => (
+            <li class="footer__nav-item">
+              <a href={item.href} class="footer__nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="footer__bottom">
+    <a href="/" class="footer__bottom-link">Privacy Policy</a>
+    <p class="footer__bottom-text">@ 2026 Labs</p>
+  </div>
+</header>
+
+<style lang="scss">
+  @use '@/styles/config' as *;
+
+  .footer {
+    display: grid;
+    row-gap: 74px;
+    padding-block-start: 80px;
+    padding-block-end: 40px;
+    background-color: #000;
+
+    @include mq('md') {
+      row-gap: 97px;
+      padding-block-start: 104px;
+      padding-block-end: 24px;
+    }
+
+    &__top {
+      display: flex;
+      flex-direction: column;
+      row-gap: 88px;
+      align-items: center;
+
+      @include mq('md') {
+        flex-direction: row;
+        justify-content: space-between;
+        padding-inline: 80px;
+      }
+    }
+
+    &__logo {
+      font-family: $font-en;
+      font-size: rem(24);
+      font-weight: 800;
+      line-height: 1;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    &__nav-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: 42px;
+      align-items: center;
+
+      @include mq('md') {
+        flex-direction: row;
+        column-gap: 42px;
+      }
+    }
+
+    &__nav-link {
+      font-family: $font-en;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    &__bottom {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+      align-items: center;
+      font-family: $font-en;
+      font-size: 10px;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 0.05em;
+
+      @include mq('md') {
+        flex-direction: row;
+        column-gap: 32px;
+        justify-content: end;
+        padding-inline: 32px;
+      }
+    }
+  }
+</style>

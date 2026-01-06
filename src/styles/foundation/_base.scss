@@ -1,0 +1,18 @@
+// src/styles/foundation/_base.scss
+@use "./variable" as *;
+
+html {
+  font-size: 16px; // 基準サイズ
+  scroll-behavior: auto; // Lenisを使うのでauto推奨
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  font-family: $font-ja;
+  font-weight: 400;
+  line-height: 1.8;
+  color: $color-text;
+  letter-spacing: 0.05em;
+  background-color: $color-bg;
+}

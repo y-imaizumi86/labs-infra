@@ -1,0 +1,98 @@
+---
+// src/components/sections/About.astro
+---
+
+<section class="about js-about">
+  <div class="about__inner">
+    <h2 class="about__title js-about-target">静寂なる、強さを。</h2>
+    <p class="about__text js-about-target">
+      社会の基盤は、沈黙して支えている。<br />
+      だからこそ、その強さは誠実でなくてはならない。<br />
+      技術を研ぎ澄ますと、構造は静かに美しくなる。<br />
+      それは、目に見える形だけでなく。<br />
+      自然との調和、未来への眼差し。<br />
+      現場での妥協なきプロフェッショナリズム。<br />
+      見えない箇所に宿る誇りまでも。<br />
+      そう、私たちが築くのは、信頼の風景。<br />
+      次代を創造する「LABS」が<br />
+      常識を超え、テクノロジーを駆使し、<br />
+      静寂なる強さで、この星の暮らしを支えます。
+    </p>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '@/styles/config' as *;
+
+  .about {
+    padding-block-start: 77px;
+    padding-block-end: 88px;
+
+    @include mq('md') {
+      padding-block-start: 200px;
+      padding-block-end: 200px;
+    }
+
+    &__title {
+      visibility: hidden;
+      font-size: rem(24);
+      text-align: center;
+      opacity: 0;
+
+      @include mq('md') {
+        font-size: rem(36);
+      }
+    }
+
+    &__text {
+      visibility: hidden;
+      margin-block-start: 48px;
+      font-size: rem(14);
+      font-weight: 500;
+      line-height: 2.5;
+      text-align: center;
+      letter-spacing: 0.05em;
+      opacity: 0;
+
+      @include mq('md') {
+        font-size: rem(16);
+        letter-spacing: 0.11em;
+      }
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const initAboutAnim = () => {
+    const section = document.querySelector<HTMLElement>('.js-about');
+    if (!section) return;
+
+    const targets = section.querySelectorAll<HTMLElement>('.js-about-target');
+
+    gsap.fromTo(
+      targets,
+      {
+        y: 20,
+        autoAlpha: 0,
+      },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 2,
+        ease: 'power2.out',
+        stagger: 0.8,
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 50%',
+        },
+      }
+    );
+  };
+
+  initAboutAnim();
+</script>

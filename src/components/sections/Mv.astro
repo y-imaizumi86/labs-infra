@@ -1,0 +1,169 @@
+---
+// src/components/sections/Mv.astro
+
+import 'swiper/css';
+import 'swiper/css/effect-fade';
+import slide1Pc from '@/assets/images/mv_slide01-pc.png';
+import slide1Sp from '@/assets/images/mv_slide01-sp.png';
+import slide2Pc from '@/assets/images/mv_slide02-pc.png';
+import slide2Sp from '@/assets/images/mv_slide02-sp.png';
+import slide3Pc from '@/assets/images/mv_slide03-pc.png';
+import slide3Sp from '@/assets/images/mv_slide03-sp.png';
+
+const slides = [
+  {
+    pc: slide1Pc.src,
+    sp: slide1Sp.src,
+    alt: '',
+  },
+  {
+    pc: slide2Pc.src,
+    sp: slide2Sp.src,
+    alt: '',
+  },
+  {
+    pc: slide3Pc.src,
+    sp: slide3Sp.src,
+    alt: '',
+  },
+];
+---
+
+<section class="mv">
+  <div class="mv__inner">
+    <div class="mv__head">
+      <h1 class="mv__head-text">Labs</h1>
+    </div>
+    <div class="mv__slider swiper js-mv-swiper">
+      <div class="swiper-wrapper">
+        {
+          slides.map((slide, index) => (
+            <div class="mv__slider-image swiper-slide">
+              <picture>
+                <source srcset={slide.pc} media="(min-width: 768px)" />
+                <img
+                  src={slide.sp}
+                  alt={slide.alt}
+                  width="1125"
+                  height="1335"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="mv__news">
+      <a href="/" class="mv__news-link">
+        <span class="mv__news-date">
+          <time datetime="2025-12-25">2025.12.25</time>
+        </span>
+        <span class="mv__news-text">年末年始休業のお知らせ</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '@/styles/config' as *;
+
+  .mv {
+    position: relative;
+    height: 100dvh;
+    min-height: 100dvh;
+
+    &__inner {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100%;
+    }
+
+    &__head {
+      display: flex;
+      justify-content: center;
+      padding-block-start: 72px;
+      padding-block-end: 60px;
+
+      @include mq('md') {
+        padding-block-start: 112px;
+        padding-block-end: 112px;
+      }
+    }
+
+    &__head-text {
+      font-family: $font-en;
+      font-size: 24px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    &__slider {
+      width: 100%;
+      height: 100%;
+    }
+
+    &__slider-image {
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+
+    &__news {
+      padding-block: 16px;
+      padding-inline: 16px;
+
+      @include mq('md') {
+        padding-block: 9px;
+        padding-inline: 20px;
+      }
+    }
+
+    &__news-link {
+      display: flex;
+      flex-direction: column;
+      font-size: rem(13);
+      font-weight: 400;
+      line-height: 1.5;
+
+      @include mq('md') {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  }
+</style>
+
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay, EffectFade } from 'swiper/modules';
+
+  const initSwiper = () => {
+    const el = document.querySelector<HTMLElement>('.js-mv-swiper');
+    if (!el) return;
+
+    new Swiper(el, {
+      modules: [Autoplay, EffectFade],
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true,
+      },
+      speed: 2000,
+      loop: true,
+      allowTouchMove: false,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+    });
+  };
+
+  initSwiper();
+</script>

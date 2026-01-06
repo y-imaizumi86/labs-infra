@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# LABS Infrastructure
 
-```sh
-npm create astro@latest -- --template minimal
-```
+[https://labs-infra.i-kinako.com](https://labs-infra.i-kinako.com)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**LABS Infrastructure** is a concept website for a construction company, focusing on performance optimization and modern architecture.
+This project involves refactoring a legacy jQuery-based site into a modern stack using **Astro** and **GSAP**, achieving high performance and maintainability.
 
-## 🚀 Project Structure
+## 🛠 Tech Stack
 
-Inside of your Astro project, you'll see the following folders and files:
+![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white)
+![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)
+
+- **Framework:** Astro (v5) - Static Site Generation (SSG)
+- **Animation:** GSAP (replacing jQuery animations), Lenis (Smooth Scroll)
+- **Styling:** SCSS
+- **Deployment:** Cloudflare Pages
+
+## ✨ Key Features
+
+- **jQuery Free:** Completely removed jQuery dependencies, rewriting all animations and interactions with vanilla JS and GSAP.
+- **Performance:** High Lighthouse scores achieved through SSG and optimized asset loading.
+- **Responsive Design:** Fully responsive layout for all devices.
+
+## 🧞 Commands
+
+| Command           | Action                  |
+| :---------------- | :---------------------- |
+| `npm install`     | Installs dependencies   |
+| `npm run dev`     | Starts local dev server |
+| `npm run build`   | Build for production    |
+| `npm run preview` | Preview build locally   |
+
+## 📂 Project Structure
 
 ```text
 /
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/
+│   └── styles/
+└── astro.config.mjs
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
