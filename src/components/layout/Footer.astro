@@ -8,16 +8,14 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Top', href: '/' },
-  { label: 'News', href: '/' },
-  { label: 'Company', href: '/' },
-  { label: 'Service', href: '/' },
-  { label: 'Recruit', href: '/', isTarget: true },
-  { label: 'Contact', href: '/' },
+  { label: 'TOP', href: '#top' },
+  { label: 'PHILOSOPHY', href: '#about' },
+  { label: 'MODULES', href: '#service' },
+  { label: 'DATA', href: '#company' },
 ];
 ---
 
-<header class="footer">
+<footer class="footer">
   <div class="footer__top">
     <a href="/" class="footer__logo">Labs</a>
     <nav class="footer__nav">
@@ -25,7 +23,7 @@ const navItems: NavItem[] = [
         {
           navItems.map((item) => (
             <li class="footer__nav-item">
-              <a href={item.href} class="footer__nav-link">
+              <a href={item.href} class="footer__nav-link" data-scroll>
                 {item.label}
               </a>
             </li>
@@ -38,7 +36,23 @@ const navItems: NavItem[] = [
     <a href="/" class="footer__bottom-link">Privacy Policy</a>
     <p class="footer__bottom-text">@ 2026 Labs</p>
   </div>
-</header>
+</footer>
+
+<script>
+  import { scrollTo } from '@/lib/scroll';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-scroll]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        if (!href) return;
+
+        scrollTo(href);
+      });
+    });
+  });
+</script>
 
 <style lang="scss">
   @use '@/styles/config' as *;
@@ -48,7 +62,9 @@ const navItems: NavItem[] = [
     row-gap: 74px;
     padding-block-start: 80px;
     padding-block-end: 40px;
-    background-color: #000;
+    color: $color-text;
+    background-color: $color-bg;
+    border-block-start: 1px solid $color-border;
 
     @include mq('md') {
       row-gap: 97px;
@@ -70,13 +86,12 @@ const navItems: NavItem[] = [
     }
 
     &__logo {
-      font-family: $font-en;
-      font-size: rem(24);
-      font-weight: 800;
+      font-size: rem(20);
+      font-weight: 500;
       line-height: 1;
-      color: #fff;
+      color: $color-text;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.05em;
     }
 
     &__nav-list {
@@ -92,10 +107,10 @@ const navItems: NavItem[] = [
     }
 
     &__nav-link {
-      font-family: $font-en;
-      font-size: 16px;
-      color: #fff;
-      letter-spacing: 0.06em;
+      font-size: rem(14);
+      color: $color-text;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     &__bottom {
@@ -103,9 +118,8 @@ const navItems: NavItem[] = [
       flex-direction: column;
       row-gap: 8px;
       align-items: center;
-      font-family: $font-en;
-      font-size: 10px;
-      color: #fff;
+      font-size: rem(11);
+      color: rgba($color-text, 0.6);
       text-align: center;
       letter-spacing: 0.05em;
 

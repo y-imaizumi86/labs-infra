@@ -5,10 +5,11 @@ import path from 'path';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import alpine from '@astrojs/alpinejs';
 
 export default defineConfig({
   site: 'https://labs-infra.i-kinako.com',
-  integrations: [react(), sitemap()],
+  integrations: [alpine({ entrypoint: '/src/entrypoint' }), react(), sitemap()],
   vite: {
     resolve: {
       alias: {

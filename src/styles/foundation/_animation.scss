@@ -1,0 +1,70 @@
+// src/styles/foundation/_animation.scss
+
+@use "./variable" as *;
+
+// ==========================================================================
+// Variables & Easing
+// ==========================================================================
+
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$duration-base: 0.8s;
+$distance-base: 20px;
+
+// ==========================================================================
+// Reveal Utilities (Fade Up)
+// ==========================================================================
+
+.reveal {
+  opacity: 0;
+  transform: translateY($distance-base);
+  transition:
+    opacity $duration-base $ease-out-expo,
+    transform $duration-base $ease-out-expo;
+  will-change: opacity, transform;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-$distance-base);
+  transition:
+    opacity $duration-base $ease-out-expo,
+    transform $duration-base $ease-out-expo;
+  will-change: opacity, transform;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reveal-blur {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.95);
+  transition:
+    opacity $duration-base $ease-out-expo,
+    filter $duration-base $ease-out-expo,
+    transform $duration-base $ease-out-expo;
+  will-change: opacity, filter, transform;
+
+  &.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+// ==========================================================================
+// Stagger Delays (Utility Classes)
+// ==========================================================================
+
+@for $i from 1 through 10 {
+  .delay-#{$i * 100} {
+    transition-delay: #{$i * 0.1}s;
+  }
+}
