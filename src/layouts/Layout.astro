@@ -1,11 +1,9 @@
 ---
 // src/layouts/Layout.astro
 import '@/styles/main.scss';
-
-import '@fontsource/zen-old-mincho/400.css';
-import '@fontsource/zen-old-mincho/500.css';
-import '@fontsource/zen-old-mincho/600.css';
-import '@fontsource/inter/400.css';
+import '@fontsource/roboto-mono/400.css';
+import '@fontsource/roboto-mono/500.css';
+import '@fontsource/roboto-mono/700.css';
 
 interface Props {
   title: string;
@@ -13,7 +11,7 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, ogImage = '/ogp.png' } = Astro.props;
+const { title, description = 'Infrastructure Logic & Design', ogImage = '/ogp.png' } = Astro.props;
 const siteName = 'LABS Infrastructure';
 const siteUrl = Astro.site ? Astro.site.href : Astro.url.origin;
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
@@ -21,7 +19,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -51,7 +49,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 </html>
 
 <script>
-  import { initSmoothScroll } from '@/script/scroll';
+  import { initSmoothScroll } from '@/lib/scroll';
 
   initSmoothScroll();
 </script>

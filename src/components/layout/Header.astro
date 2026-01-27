@@ -7,25 +7,39 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Top', href: '/' },
-  { label: 'News', href: '/' },
-  { label: 'Company', href: '/' },
-  { label: 'Service', href: '/' },
-  { label: 'Gallery', href: '/' },
-  { label: 'Recruit', href: '/' },
-  { label: 'Contact', href: '/' },
+  { label: 'TOP', href: '#top' },
+  { label: 'PHILOSOPHY', href: '#about' },
+  { label: 'MODULES', href: '#service' },
+  { label: 'DATA', href: '#company' },
 ];
 ---
 
-<header class="header js-header">
+<header
+  class="header"
+  x-data="headerMenu"
+  x-on:scroll.window="onScroll"
+  x-bind:class="{ 'is-scrolled': isScrolled }"
+>
   <div class="header__inner">
-    <a href="/" class="header__logo js-header-logo">Labs</a>
-    <nav class="header__nav js-header-nav" aria-hidden="true">
+    <a
+      href="#top"
+      class="header__logo"
+      x-bind:class="{ 'is-visible': isScrolled }"
+      x-on:click.prevent="navigate('#top')"
+    >
+      Labs
+    </a>
+
+    <nav class="header__nav" x-bind:class="{ 'is-open': isOpen }" x-bind:aria-hidden="!isOpen">
       <ul class="header__nav-list">
         {
           navItems.map((item) => (
             <li class="header__nav-item">
-              <a href={item.href} class="header__nav-link">
+              <a
+                href={item.href}
+                class="header__nav-link"
+                x-on:click.prevent={`navigate('${item.href}')`}
+              >
                 {item.label}
               </a>
             </li>
@@ -33,16 +47,73 @@ const navItems: NavItem[] = [
         }
       </ul>
     </nav>
+
     <button
-      class="header__button js-header-button"
+      class="header__button"
+      x-on:click="toggle"
+      x-bind:aria-expanded="isOpen"
       aria-label="メニューを開く"
-      aria-expanded="false"
     >
-      <span></span>
-      <span></span>
+      <span x-bind:class="{ 'is-open': isOpen }"></span>
+      <span x-bind:class="{ 'is-open': isOpen }"></span>
     </button>
   </div>
 </header>
+
+<script>
+  import { scrollTo, stopScroll, startScroll } from '@/lib/scroll';
+
+  interface HeaderData {
+    isOpen: boolean;
+    isScrolled: boolean;
+    init(): void;
+    toggle(): void;
+    onScroll(): void;
+    navigate(href: string): void;
+  }
+
+  interface AlpineMagics {
+    $watch: <T>(property: string, callback: (value: T) => void) => void;
+  }
+
+  document.addEventListener('alpine:init', () => {
+    Alpine.data(
+      'headerMenu',
+      (): HeaderData => ({
+        isOpen: false,
+        isScrolled: false,
+
+        init(this: HeaderData & AlpineMagics) {
+          this.$watch('isOpen', (value: boolean) => {
+            document.body.classList.toggle('is-locked', value);
+
+            if (value) {
+              stopScroll();
+            } else {
+              startScroll();
+            }
+          });
+        },
+
+        toggle() {
+          this.isOpen = !this.isOpen;
+        },
+
+        onScroll() {
+          this.isScrolled = window.scrollY > 20;
+        },
+
+        navigate(href: string) {
+          this.isOpen = false;
+
+          requestAnimationFrame(() => {
+            scrollTo(href);
+          });
+        },
+      })
+    );
+  });
+</script>
 
 <style lang="scss">
   @use '@/styles/config' as *;
@@ -52,10 +123,10 @@ const navItems: NavItem[] = [
     top: 0;
     right: 0;
     left: 0;
-    z-index: 1;
+    z-index: 100;
     padding-block: 24px;
     padding-inline: 24px;
-    background-color: $color-bg;
+    background-color: transparent;
 
     &__inner {
       position: relative;
@@ -65,14 +136,22 @@ const navItems: NavItem[] = [
     }
 
     &__logo {
-      visibility: hidden;
-      font-family: $font-en;
-      font-size: rem(24);
-      font-weight: 800;
+      font-size: rem(20);
+      font-weight: 500;
       line-height: 1;
+      color: $color-text;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.05em;
       opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.3s,
+        transform 0.3s;
+
+      &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     &__nav {
@@ -85,7 +164,13 @@ const navItems: NavItem[] = [
       width: min(vw(295), 295px);
       height: 100dvh;
       background-color: $color-bg;
+      border-inline-start: 1px solid $color-border;
       transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &.is-open {
+        transform: translateX(0);
+      }
     }
 
     &__nav-list {
@@ -94,8 +179,10 @@ const navItems: NavItem[] = [
     }
 
     &__nav-link {
-      font-family: $font-en;
-      font-size: 14px;
+      font-size: rem(14);
+      color: $color-text;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
     &__button {
@@ -111,6 +198,17 @@ const navItems: NavItem[] = [
         width: 100%;
         height: 1px;
         background-color: $color-text;
+        transition: all 0.3s;
+
+        &.is-open:nth-child(1) {
+          top: 50%;
+          transform: translateY(-50%) rotate(45deg);
+        }
+
+        &.is-open:nth-child(2) {
+          bottom: 50%;
+          transform: translateY(50%) rotate(-45deg);
+        }
 
         &:nth-child(1) {
           top: 0;
@@ -123,71 +221,3 @@ const navItems: NavItem[] = [
     }
   }
 </style>
-
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { stopScroll, startScroll } from '@/script/scroll';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const initHeaderScroll = () => {
-    const header = document.querySelector<HTMLElement>('.js-header');
-    const logo = document.querySelector<HTMLAnchorElement>('.js-header-logo');
-
-    if (!header || !logo) return;
-
-    const headerHeight = header.offsetHeight;
-
-    gsap.to(logo, {
-      autoAlpha: 1,
-      duration: 0.3,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: 'body',
-        start: `${headerHeight}px top`,
-        toggleActions: 'play none none reverse',
-      },
-    });
-  };
-
-  const initMenu = () => {
-    const button = document.querySelector<HTMLButtonElement>('.js-header-button');
-    const nav = document.querySelector<HTMLElement>('.js-header-nav');
-
-    if (!button || !nav) return;
-
-    const lines = button.querySelectorAll('span');
-
-    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut', duration: 0.3 } });
-
-    tl.to(lines[0], { top: '50%', y: '-50%' }, 0)
-      .to(lines[1], { bottom: '50%', y: '50%' }, 0)
-      .to(nav, { x: '0%', duration: 0.4, ease: 'power2.out' }, '>')
-      .to(lines[0], { rotateZ: 45 }, '<')
-      .to(lines[1], { rotateZ: -45 }, '<');
-
-    const toggleMenu = () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true';
-
-      if (!isExpanded) {
-        tl.play();
-        button.setAttribute('aria-expanded', 'true');
-        nav.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        stopScroll();
-      } else {
-        tl.reverse();
-        button.setAttribute('aria-expanded', 'false');
-        nav.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        startScroll();
-      }
-    };
-
-    button.addEventListener('click', toggleMenu);
-  };
-
-  initHeaderScroll();
-  initMenu();
-</script>

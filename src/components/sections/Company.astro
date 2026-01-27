@@ -1,73 +1,94 @@
 ---
 // src/components/sections/Company.astro
 
-import img01 from '@/assets/images/company01.png';
-import img02 from '@/assets/images/company02.png';
-import img03 from '@/assets/images/company03.png';
-import img04 from '@/assets/images/company04.png';
-import img05 from '@/assets/images/company05.png';
-import img06 from '@/assets/images/company06.png';
-
 const companies = [
   {
     href: '/',
-    img: img01.src,
-    jp: '会社概要',
-    en: 'Overview',
+    label: 'CORPORATE_PROFILE',
+    path: '/root/company/profile',
+    id: '01',
   },
   {
     href: '/',
-    img: img02.src,
-    jp: 'ごあいさつ',
-    en: 'Message',
+    label: 'EXECUTIVE_MESSAGE',
+    path: '/root/company/message',
+    id: '02',
   },
   {
     href: '/',
-    img: img03.src,
-    jp: 'フィロソフィー',
-    en: 'Philosophy',
+    label: 'CORE_PHILOSOPHY',
+    path: '/root/company/philosophy',
+    id: '03',
   },
   {
     href: '/',
-    img: img04.src,
-    jp: 'コーポレートシンボル',
-    en: 'Symbol',
+    label: 'IDENTITY_SYSTEM',
+    path: '/assets/branding/symbol',
+    id: '04',
   },
   {
     href: '/',
-    img: img05.src,
-    jp: '歴史',
-    en: 'History',
+    label: 'SYSTEM_LOGS',
+    path: '/logs/history',
+    id: '05',
   },
   {
     href: '/',
-    img: img06.src,
-    jp: 'サスティナビリティ',
-    en: 'Sustainability',
+    label: 'ECO_OPTIMIZATION',
+    path: '/env/sustainability',
+    id: '06',
   },
 ];
+
+const splitTitle = 'CORPORATE_DATA'.split('');
+const splitSub = '/ROOT/COMPANY'.split('');
 ---
 
-<section class="company js-company">
+<section class="company" id="company" x-data>
   <div class="company__title-container">
     <hgroup class="company__title">
-      <h2 class="company__title-en js-split-text">Company</h2>
-      <span class="company__title-jp js-split-text">会社情報</span>
+      <h2 class="company__title-en" x-intersect.once.threshold.50="$el.classList.add('is-visible')">
+        {
+          splitTitle.map((char, index) => (
+            <span class="char" style={`transition-delay: ${index * 0.05}s`}>
+              {char}
+            </span>
+          ))
+        }
+      </h2>
+
+      <span
+        class="company__title-sub"
+        x-intersect.once.threshold.50="$el.classList.add('is-visible')"
+      >
+        {
+          splitSub.map((char, index) => (
+            <span class="char" style={`transition-delay: ${index * 0.03 + 0.5}s`}>
+              {char}
+            </span>
+          ))
+        }
+      </span>
     </hgroup>
   </div>
 
   <div class="company__items">
     <ul class="company__list">
       {
-        companies.map((item) => (
-          <li class="company__item js-item">
+        companies.map((item, index) => (
+          <li
+            class="company__item reveal"
+            x-intersect.once.threshold.20="$el.classList.add('is-visible')"
+            style={`transition-delay: ${index * 0.1}s`}
+          >
             <a href={item.href} class="company__link">
-              <div class="company__image">
-                <img src={item.img} alt={item.jp} width="560" height="260" loading="lazy" />
+              <div class="company__link-header">
+                <span class="company__id">[{item.id}]</span>
+                <span class="company__arrow">→</span>
               </div>
-              <div class="company__text">
-                <span class="company__text-jp">{item.jp}</span>
-                <span class="company__text-en">{item.en}</span>
+              <div class="company__link-body">
+                <h3 class="company__label">{item.label}</h3>
+                <span class="company__path">{item.path}</span>
               </div>
             </a>
           </li>
@@ -81,16 +102,16 @@ const companies = [
   @use '@/styles/config' as *;
 
   .company {
-    padding-block-start: 88px;
-    padding-block-end: 112px;
+    padding-block-start: 80px;
+    padding-block-end: 120px;
 
     @include mq('md') {
-      padding-block-start: 80px;
+      padding-block-start: 120px;
       padding-block-end: 200px;
     }
 
     &__title-container {
-      padding-inline: 32px;
+      padding-inline: 24px;
 
       @include mq('md') {
         max-width: 1440px;
@@ -105,227 +126,152 @@ const companies = [
     }
 
     &__title-en {
-      font-family: $font-en;
-      font-size: rem(23);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: 0.07em;
+      font-size: rem(24);
+      font-weight: 700;
+      letter-spacing: 0.05em;
 
       @include mq('md') {
-        font-size: rem(32);
+        font-size: rem(48);
+      }
+
+      .char {
+        display: inline-block;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition:
+          opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      &.is-visible .char {
+        opacity: 1;
+        transform: translateX(0);
       }
     }
 
-    &__title-jp {
-      font-size: rem(11);
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 0.73em;
+    &__title-sub {
+      font-size: rem(12);
+      color: rgba($color-text, 0.6);
+      letter-spacing: 0.1em;
 
-      @include mq('md') {
-        font-size: rem(16);
+      /* stylelint-disable-next-line no-descending-specificity */
+      .char {
+        display: inline-block;
+        opacity: 0;
+        transform: translateX(-5px);
+        transition:
+          opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      &.is-visible .char {
+        opacity: 1;
+        transform: translateX(0);
       }
     }
 
     &__items {
-      padding-inline: 32px;
-      margin-block-start: 56px;
+      padding-inline: 24px;
+      margin-block-start: 48px;
       margin-inline: auto;
 
       @include mq('md') {
-        max-width: 1328px;
+        max-width: 1440px;
         padding-inline: 64px;
-        margin-block-start: 72px;
+        margin-block-start: 80px;
       }
     }
 
     &__list {
       display: grid;
-      grid-template-columns: 1fr;
-      row-gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(max(30%, 280px), 1fr));
+      gap: 16px;
 
       @include mq('md') {
-        grid-template-columns: repeat(3, 32%);
-        row-gap: min(vw(40, 1440), 40px);
-        justify-content: space-between;
+        gap: 24px;
       }
     }
 
     &__item {
-      aspect-ratio: 312 / 144;
+      height: 160px;
 
       @include mq('md') {
-        aspect-ratio: 373 / 173;
+        height: 200px;
       }
     }
 
     &__link {
-      position: relative;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       width: 100%;
       height: 100%;
+      padding-block: 24px;
+      padding-inline: 24px;
+      background-color: #fff;
+      border: 1px solid $color-border;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
       @include hover {
-        opacity: 1;
+        color: #fff;
+        background-color: $color-text;
+        border-color: $color-text;
+        box-shadow: 0 10px 20px rgb(0 0 0 / 10%);
+        transform: translateY(-4px);
 
-        .company__image {
-          & > img {
-            transform: scale(1.1);
-          }
+        .company__path {
+          color: rgba(#fff, 0.6);
+        }
+
+        .company__id {
+          color: rgba(#fff, 0.6);
+        }
+
+        .company__arrow {
+          transform: translateX(4px);
         }
       }
     }
 
-    &__image {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-
-      & > img {
-        width: 100%;
-        transition: transform 0.3s ease-out;
-      }
-    }
-
-    &__text {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      color: #fff;
-    }
-
-    &__text-jp {
-      position: absolute;
-      top: min(vw(16, 375), 16px);
-      right: min(vw(16, 375), 16px);
-      font-size: min(vw(11, 375), 11px);
+    &__link-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      font-size: rem(12);
       line-height: 1;
-      letter-spacing: 0.7em;
-      writing-mode: vertical-rl;
+    }
+
+    &__id {
+      color: rgba($color-text, 0.4);
+      transition: color 0.3s;
+    }
+
+    &__arrow {
+      transition: transform 0.3s;
+    }
+
+    &__link-body {
+      display: flex;
+      flex-direction: column;
+      row-gap: 8px;
+    }
+
+    &__label {
+      font-size: rem(18);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
 
       @include mq('md') {
-        top: min(vw(16, 1440), 16px);
-        right: min(vw(15, 1440), 15px);
-        font-size: min(vw(10, 1440), 10px);
-        letter-spacing: 0.4em;
+        font-size: rem(20);
       }
     }
 
-    &__text-en {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      display: grid;
-      grid-template-columns: 1fr max-content;
-      column-gap: min(vw(12, 375), 12px);
-      align-items: center;
-      justify-content: center;
-      font-family: $font-en;
-      font-size: min(vw(18, 375), 18px);
-      line-height: 1.15;
-      letter-spacing: 0.06em;
-      transform: translate(-50%, -50%);
-
-      @include mq('md') {
-        column-gap: min(vw(12, 1440), 12px);
-        font-size: min(vw(18, 1440), 18px);
-      }
-
-      &::after {
-        display: inline-block;
-        width: min(vw(8, 375)), 8px;
-        aspect-ratio: 8 / 11;
-        content: '';
-        background-color: #fff;
-        mask-image: url('@/assets/icons/icon-link_arrow.svg');
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: contain;
-
-        @include mq('md') {
-          width: min(vw(8, 1440), 8px);
-        }
-      }
+    &__path {
+      font-size: rem(10);
+      color: rgba($color-text, 0.5);
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
     }
   }
 </style>
-
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const initSplitText = () => {
-    const section = document.querySelector<HTMLElement>('.js-company');
-    if (!section) return;
-
-    const targets = section.querySelectorAll<HTMLElement>('.js-split-text');
-
-    targets.forEach((target) => {
-      const text = target.textContent;
-      if (!text) return;
-
-      const chars = text
-        .split('')
-        .map((char) => `<span class='js-char' style='display: inline-block'>${char}</span>`)
-        .join('');
-
-      target.innerHTML = chars;
-
-      const charElements = target.querySelectorAll<HTMLElement>('.js-char');
-
-      gsap.fromTo(
-        charElements,
-        {
-          autoAlpha: 0,
-          x: -20,
-        },
-        {
-          autoAlpha: 1,
-          x: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: target,
-            start: 'top 85%',
-          },
-        }
-      );
-    });
-  };
-
-  const initFadeInUp = () => {
-    const section = document.querySelector<HTMLElement>('.js-company');
-    if (!section) return;
-
-    const targets = section.querySelectorAll<HTMLElement>('.js-item');
-
-    targets.forEach((target) => {
-      gsap.fromTo(
-        target,
-        {
-          autoAlpha: 0,
-          y: 50,
-        },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: target,
-            start: 'top 85%',
-          },
-        }
-      );
-    });
-  };
-
-  initSplitText();
-  initFadeInUp();
-</script>
